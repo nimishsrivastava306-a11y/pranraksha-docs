@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pranraksha - Your Safety, Our Priority</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Banner Section */
+        .banner {
+            width: 100%;
+            height: 400px;
+            background: url('https://media.licdn.com/dms/image/v2/D4D3DAQHTlUd0a2Ra3g/image-scale_191_1128/B4DZoH7IO2HwAc-/0/1761069540820/pranraksha_cover?e=1761814800&v=beta&t=ei_cs26uwZOqEhqrztzL8Tfnq68_V7eKn5nsvtIlEj8') center/cover no-repeat;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(255, 87, 34, 0.3);
+        }
+
+        .banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, #0a0a0a, transparent);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, #ff5722 0%, #ff6f00 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #000;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.4rem;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ff5722;
+            margin: 60px 0 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff5722, #ff6f00);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Password Protected Section */
+        .password-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 87, 34, 0.2);
+            border: 2px solid #ff5722;
+            margin-bottom: 60px;
+        }
+
+        .password-input-group {
+            display: flex;
+            gap: 15px;
+            max-width: 600px;
+            margin: 30px auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .password-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #ff5722;
+            border-radius: 10px;
+            background: #0a0a0a;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .password-input:focus {
+            border-color: #ff6f00;
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.5);
+        }
+
+        .unlock-btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff5722, #ff6f00);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 87, 34, 0.5);
+        }
+
+        .protected-docs {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .protected-docs.unlocked {
+            display: block;
+        }
+
+        /* Document Cards */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .doc-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #333;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doc-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff5722, #ff6f00);
+        }
+
+        .doc-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff5722;
+            box-shadow: 0 15px 40px rgba(255, 87, 34, 0.3);
+        }
+
+        .doc-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .doc-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff5722;
+            margin-bottom: 15px;
+        }
+
+        .doc-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ff5722, #ff6f00);
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .doc-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 87, 34, 0.5);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 60px 40px 30px;
+            margin-top: 80px;
+            border-top: 4px solid #ff5722;
+            text-align: center;
+        }
+
+        .company-name {
+            display: block;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff5722, #ff6f00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            display: block;
+            font-size: 1.3rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .divider {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff5722, transparent);
+            margin: 30px auto;
+        }
+
+        .footer-contact {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: #fff;
+        }
+
+        .footer-contact a {
+            color: #ff5722;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-contact a:hover {
+            color: #ff6f00;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-link-btn {
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #ff5722, #ff6f00);
+            color: #000;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .footer-link-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 87, 34, 0.5);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .footer-social a {
+            transition: transform 0.3s;
+        }
+
+        .footer-social a:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .footer-social img {
+            width: 50px;
+            height: 50px;
+            filter: brightness(0) invert(1);
+            transition: filter 0.3s;
+        }
+
+        .footer-social a:hover img {
+            filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(4deg) brightness(100%) contrast(119%);
+        }
+
+        .team-signature {
+            margin-top: 40px;
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .team-name {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff5722;
+            margin-top: 10px;
+        }
+
+        /* Message */
+        .message {
+            text-align: center;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .message.error {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff6666;
+            border: 2px solid #ff0000;
+        }
+
+        .message.success {
+            background: rgba(0, 255, 0, 0.2);
+            color: #66ff66;
+            border: 2px solid #00ff00;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .banner {
+                height: 250px;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .header p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .password-section {
+                padding: 25px 20px;
+            }
+
+            .password-input-group {
+                flex-direction: column;
+            }
+
+            .password-input {
+                min-width: 100%;
+            }
+
+            .docs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .company-name {
+                font-size: 2.2rem;
+            }
+
+            .footer {
+                padding: 40px 20px 20px;
+            }
+
+            .footer-social img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner -->
+    <div class="banner"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>PRANRAKSHA</h1>
+        <p>Your Safety, Our Priority</p>
+    </div>
+
+    <div class="container">
+        <!-- Password Protected Section -->
+        <h2 class="section-title">🔒 Confidential Documents</h2>
+        <div class="password-section">
+            <div class="password-input-group">
+                <input type="password" id="passwordInput" class="password-input" placeholder="Enter password to unlock...">
+                <button onclick="unlockDocuments()" class="unlock-btn">Unlock</button>
+            </div>
+            <div id="message"></div>
+            
+            <div id="protectedDocs" class="protected-docs">
+                <div class="docs-grid">
+                    <div class="doc-card">
+                        <div class="doc-icon">📊</div>
+                        <div class="doc-title">Market Analysis</div>
+                        <a href="https://drive.google.com/file/d/1D7E5HCu3xtQJojk-VYCg6hXZVDRatQfE/view?usp=drivesdk" target="_blank" class="doc-link">View Document</a>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-icon">🎯</div>
+                        <div class="doc-title">Competitors Analysis</div>
+                        <a href="https://drive.google.com/file/d/1DMkHTWQBaYLjKbztMcJIhMPxPIJ7aNsr/view?usp=drivesdk" target="_blank" class="doc-link">View Document</a>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-icon">📈</div>
+                        <div class="doc-title">Google Sheet Data</div>
+                        <a href="https://docs.google.com/spreadsheets/d/1eskvdoopSGGqnTubF3A_eAm_J_Bh94EQwnH0EmVQjbI/edit?usp=sharing" target="_blank" class="doc-link">View Spreadsheet</a>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-icon">📝</div>
+                        <div class="doc-title">Strategic Document</div>
+                        <a href="https://docs.google.com/document/d/138W-3psWwAbtoqcGJWvGu3fFjgg7x5LKrNj-qWJajIM/edit?usp=drivesdk" target="_blank" class="doc-link">View Document</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Public Documents -->
+        <h2 class="section-title">📂 Public Resources</h2>
+        <div class="docs-grid">
+            <div class="doc-card">
+                <div class="doc-icon">📦</div>
+                <div class="doc-title">Pranraksha Module</div>
+                <a href="https://drive.google.com/file/d/14POCj-uxQW1sXZiwkUxeOndq3w76Je0N/view?usp=drivesdk" target="_blank" class="doc-link">View Module</a>
+            </div>
+            <div class="doc-card">
+                <div class="doc-icon">🎤</div>
+                <div class="doc-title">Pitch Deck</div>
+                <a href="https://drive.google.com/file/d/1AEFn-4PCxP_uaAZWY8bcRH3pcwsdAMFt/view?usp=drivesdk" target="_blank" class="doc-link">View Pitch</a>
+            </div>
+            <div class="doc-card">
+                <div class="doc-icon">📊</div>
+                <div class="doc-title">Presentation</div>
+                <a href="https://drive.google.com/file/d/14PkhW6JX3ar-5WSQEQsu-aOFuRctvz0i/view?usp=drivesdk" target="_blank" class="doc-link">View PPT</a>
+            </div>
+            <div class="doc-card">
+                <div class="doc-icon">🎬</div>
+                <div class="doc-title">Video Explanation</div>
+                <a href="https://drive.google.com/file/d/1BfEIQUY_e75ck3aQ3KBtCwk3cC2blI-s/view?usp=sharing" target="_blank" class="doc-link">Watch Video</a>
+            </div>
+            <div class="doc-card">
+                <div class="doc-icon">⭐</div>
+                <div class="doc-title">USP Differentiation</div>
+                <a href="https://drive.google.com/file/d/1PRMNj82G_KESBCWt39yIxQzT2Rc2R9ua/view?usp=drivesdk" target="_blank" class="doc-link">View USP</a>
+            </div>
+            <div class="doc-card">
+                <div class="doc-icon">🇮🇳</div>
+                <div class="doc-title">Hindi Explanation</div>
+                <a href="https://drive.google.com/file/d/1xgwrJptVfYAHhZlcYGDCho3coKZQ4ofu/view?usp=drivesdk" target="_blank" class="doc-link">Watch Video</a>
+            </div>
+            <div class="doc-card">
+                <div class="doc-icon">🌐</div>
+                <div class="doc-title">English Pitch (Aryan)</div>
+                <a href="https://drive.google.com/file/d/1xcrynIUIky-4RUwZFSxxFhtyD2PWmqRT/view?usp=drivesdk" target="_blank" class="doc-link">Watch Video</a>
+            </div>
+            <div class="doc-card">
+                <div class="doc-icon">💡</div>
+                <div class="doc-title">What Pranraksha Solves</div>
+                <a href="https://drive.google.com/file/d/1MTgt3MjYstmWHYkouffo-KlqRvFOvxmQ/view?usp=drivesdk" target="_blank" class="doc-link">View Document</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <span class="company-name">Pranraksha</span>
+        <span class="tagline">Your Safety, Our Priority</span>
+        <div class="divider"></div>
+        <div class="footer-contact">
+            📧 <a href="mailto:pranrakshaa@gmail.com">pranrakshaa@gmail.com</a>
+        </div>
+        <div class="footer-contact">
+            📞 <strong>8383997355</strong>
+        </div>
+        <div class="footer-links">
+            <a href="https://pranraksha.in" class="footer-link-btn" target="_blank">Visit Our Website</a>
+            <a href="https://pranraksha.shop" class="footer-link-btn" target="_blank">Shop More</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.linkedin.com/company/pranraksha/?viewAsMember=true" target="_blank" aria-label="LinkedIn">
+                <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
+            </a>
+            <a href="https://www.instagram.com/pran.raksha/" target="_blank" aria-label="Instagram">
+                <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+            </a>
+            <a href="https://x.com/PranRaksha" target="_blank" aria-label="Twitter/X">
+                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968958.png" alt="Twitter/X">
+            </a>
+            <a href="https://whatsapp.com/channel/0029VbB8OH3DDmFVSePbAh30" target="_blank" aria-label="WhatsApp">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733641.png" alt="WhatsApp">
+            </a>
+        </div>
+        <div class="team-signature">
+            Warm regards,<br>
+            <span class="team-name">Pran Raksha Team</span>
+        </div>
+    </div>
+
+    <script>
+        function unlockDocuments() {
+            const password = document.getElementById('passwordInput').value;
+            const messageDiv = document.getElementById('message');
+            const protectedDocs = document.getElementById('protectedDocs');
+            
+            if (password === 'aryan@66865') {
+                protectedDocs.classList.add('unlocked');
+                messageDiv.innerHTML = '<div class="message success">✓ Documents unlocked successfully!</div>';
+                document.getElementById('passwordInput').value = '';
+            } else {
+                messageDiv.innerHTML = '<div class="message error">✗ Incorrect password. Please try again.</div>';
+            }
+        }
+
+        // Allow Enter key to unlock
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                unlockDocuments();
+            }
+        });
+    </script>
+</body>
+</html>
